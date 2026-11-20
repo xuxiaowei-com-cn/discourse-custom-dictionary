@@ -204,7 +204,25 @@ export default <template>
                         {{on "input" (fn @controller.updateEntryValue entry)}}
                       ></textarea>
                     </td>
-                    <td>
+                    <td class="custom-dictionary__entry-actions">
+                      <button
+                        type="button"
+                        class="btn btn-default custom-dictionary__move"
+                        title={{i18n "custom_dictionary.move_up"}}
+                        aria-label={{i18n "custom_dictionary.move_up"}}
+                        {{on "click" (fn @controller.moveEntryUp entry)}}
+                      >
+                        ↑
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-default custom-dictionary__move"
+                        title={{i18n "custom_dictionary.move_down"}}
+                        aria-label={{i18n "custom_dictionary.move_down"}}
+                        {{on "click" (fn @controller.moveEntryDown entry)}}
+                      >
+                        ↓
+                      </button>
                       <button
                         type="button"
                         class="btn btn-default"

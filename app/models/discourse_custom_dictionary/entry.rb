@@ -14,6 +14,10 @@ module ::DiscourseCustomDictionary
               length: { maximum: 120 },
               uniqueness: { scope: :dictionary_id, case_sensitive: false }
     validates :value_type, inclusion: { in: Value::TYPES }
+    validates :position,
+              numericality: { only_integer: true, greater_than_or_equal_to: 0 }
+
+    scope :ordered, -> { order(:position, :key) }
 
     before_validation :normalize_key
     before_validation :normalize_value,
@@ -43,6 +47,7 @@ end
 #
 #  id            :bigint           not null, primary key
 #  key           :string           not null
+#  position      :integer          default(0), not null
 #  value         :jsonb            not null
 #  value_type    :string           default("string"), not null
 #  created_at    :datetime         not null
@@ -51,6 +56,7 @@ end
 #
 # Indexes
 #
+#  index_cd_entries_on_dictionary_and_position                    (dictionary_id,position)
 #  index_custom_dictionary_entries_on_dictionary_id               (dictionary_id)
 #  index_custom_dictionary_entries_on_dictionary_id_and_key       (dictionary_id,key) UNIQUE
 #

@@ -184,6 +184,33 @@ export default class AdminPluginsShowDiscourseCustomDictionaryController extends
     });
   }
 
+  moveEntry(entry, offset) {
+    const selected = this.selected;
+    if (!selected) {
+      return;
+    }
+
+    const index = selected.entries.indexOf(entry);
+    const target = index + offset;
+    if (index < 0 || target < 0 || target >= selected.entries.length) {
+      return;
+    }
+
+    const entries = [...selected.entries];
+    [entries[index], entries[target]] = [entries[target], entries[index]];
+    this.patchSelected({ entries });
+  }
+
+  @action
+  moveEntryUp(entry) {
+    this.moveEntry(entry, -1);
+  }
+
+  @action
+  moveEntryDown(entry) {
+    this.moveEntry(entry, 1);
+  }
+
   @action
   updateEntryKey(entry, event) {
     entry.key = event.target.value;

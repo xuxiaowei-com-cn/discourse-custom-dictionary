@@ -23,7 +23,7 @@ module ::DiscourseCustomDictionary
     before_validation :normalize_name
 
     def entry_map
-      entries.order(:key).each_with_object({}) { |entry, map| map[entry.key] = entry.value }
+      entries.ordered.each_with_object({}) { |entry, map| map[entry.key] = entry.value }
     end
 
     private

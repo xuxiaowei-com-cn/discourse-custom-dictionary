@@ -47,7 +47,7 @@ module ::DiscourseCustomDictionary
         entries:
           dictionary
             .entries
-            .order(:key)
+            .ordered
             .map { |entry| { key: entry.key, value_type: entry.value_type, value: entry.value } },
         updated_at: dictionary.updated_at.iso8601,
       }

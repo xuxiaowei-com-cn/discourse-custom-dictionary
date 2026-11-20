@@ -14,7 +14,7 @@
 
 ## 功能
 
-- 后台「插件 → 自定义字典」页面：新建 / 编辑 / 删除字典。
+- 后台「插件 → 自定义字典」页面：新建 / 编辑 / 删除字典，条目可上移 / 下移排序。
 - 每个字典有独立的标识、说明、「公开读取」和「返回说明」开关。
 - 值按选择的类型校验并保存为 `jsonb`，API 返回真实类型，不是字符串。
 - 只读公共 API：列出公开字典、按标识读取一个字典的全部键值。
@@ -42,7 +42,7 @@ git clone https://cnb.cool/xuxiaowei.com.cn/discourse-custom-dictionary.git
    - **说明**：可选，管理后台始终可见；是否通过公共 API 返回由「返回说明」控制。
    - **公开读取**：打开后公共 API 详情才能读到；关闭后只有管理员在后台能看到。
    - **返回说明**：打开时公共 API 返回 `description`；关闭时省略该字段，后台仍显示。
-2. 点「添加条目」，填写键、选择类型、填写值。
+2. 点「添加条目」，填写键、选择类型、填写值；用条目右侧的 ↑ / ↓ 调整顺序。
 3. 点「保存」。保存时会整体替换这个字典的条目；空键的行会被忽略。
 4. 删除字典会连同全部条目一起删除，无法撤销。
 
@@ -103,7 +103,7 @@ GET /custom-dictionaries/homepage.json
 - 关闭某个字典的「返回说明」后，公共 API 的 `description` 字段会被省略（不是空字符串）。
 - 字典不存在、插件未启用或标识为空时返回 404。
 - `custom_dictionary_public_read` 关闭且当前未登录时返回 403。
-- 条目按 `key` 排序；值保持 `jsonb` 里的真实类型。
+- 条目按后台设置的顺序（`position`）返回，新条目追加到末尾；值保持 `jsonb` 里的真实类型。
 - `created_at` / `updated_at` 都是 UTC ISO 8601 时间。
 
 ## 管理 API（仅管理员）
@@ -139,7 +139,7 @@ GET /custom-dictionaries/homepage.json
 ## 数据表
 
 - `custom_dictionaries`：`name`（唯一）、`description`、`is_public`、`include_description`、时间戳。
-- `custom_dictionary_entries`：`dictionary_id`、`key`、`value_type`、`value`（jsonb）、时间戳；`[dictionary_id, key]` 唯一。
+- `custom_dictionary_entries`：`dictionary_id`、`key`、`value_type`、`value`（jsonb）、`position`、时间戳；`[dictionary_id, key]` 唯一。
 
 删除字典会级联删除条目。
 

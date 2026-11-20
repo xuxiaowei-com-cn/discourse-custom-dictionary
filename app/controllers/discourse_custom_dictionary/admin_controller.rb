@@ -64,11 +64,12 @@ module ::DiscourseCustomDictionary
         dictionary.save!
 
         dictionary.entries.destroy_all
-        entries.each do |entry|
+        entries.each_with_index do |entry, index|
           dictionary.entries.create!(
             key: entry["key"],
             value_type: entry["value_type"],
             value: entry["value"],
+            position: index,
           )
         end
       end
@@ -113,7 +114,7 @@ module ::DiscourseCustomDictionary
         entries:
           dictionary
             .entries
-            .sort_by(&:key)
+            .ordered
             .map do |entry|
               {
                 id: entry.id,

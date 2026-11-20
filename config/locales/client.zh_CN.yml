@@ -27,6 +27,8 @@ zh_CN:
       type: "类型"
       value: "值"
       value_hint: "数组与 JSON 填 JSON 文本，例如 [\"a\", \"b\"] 或 {\"a\": 1}；布尔填 true / false。"
+      move_up: "上移"
+      move_down: "下移"
       actions: "操作"
       delete_entry: "删除条目"
       delete_dictionary: "删除字典"

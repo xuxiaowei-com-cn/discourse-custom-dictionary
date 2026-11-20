@@ -27,6 +27,8 @@ en:
       type: "Type"
       value: "Value"
       value_hint: "Arrays and JSON use JSON text, for example [\"a\", \"b\"] or {\"a\": 1}; booleans are true / false."
+      move_up: "Move up"
+      move_down: "Move down"
       actions: "Actions"
       delete_entry: "Delete entry"
       delete_dictionary: "Delete dictionary"
