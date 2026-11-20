@@ -93,19 +93,6 @@ export default class AdminPluginsShowDiscourseCustomDictionaryController extends
     );
   }
 
-  patchEntry(entry, patch) {
-    const selected = this.selected;
-    if (!selected) {
-      return;
-    }
-
-    this.patchSelected({
-      entries: selected.entries.map((candidate) =>
-        candidate === entry ? { ...candidate, ...patch } : candidate
-      ),
-    });
-  }
-
   @action
   selectDictionary(dictionary) {
     this.selectedId = dictionary.id;
@@ -117,19 +104,33 @@ export default class AdminPluginsShowDiscourseCustomDictionaryController extends
     this.addDraft();
   }
 
+  // Mutate the draft in place for text inputs. Replacing the selected
+  // dictionary or the entry object on every keystroke makes Glimmer tear down
+  // and recreate the input, which drops focus and the caret. The save action
+  // reads these objects directly, so a tracked re-render is not needed while
+  // the user is typing.
   @action
   updateName(event) {
-    this.patchSelected({ name: event.target.value });
+    const selected = this.selected;
+    if (selected) {
+      selected.name = event.target.value;
+    }
   }
 
   @action
   updateDescription(event) {
-    this.patchSelected({ description: event.target.value });
+    const selected = this.selected;
+    if (selected) {
+      selected.description = event.target.value;
+    }
   }
 
   @action
   updatePublic(event) {
-    this.patchSelected({ isPublic: event.target.checked });
+    const selected = this.selected;
+    if (selected) {
+      selected.isPublic = event.target.checked;
+    }
   }
 
   @action
@@ -166,21 +167,18 @@ export default class AdminPluginsShowDiscourseCustomDictionaryController extends
 
   @action
   updateEntryKey(entry, event) {
-    this.patchEntry(entry, { key: event.target.value });
+    entry.key = event.target.value;
   }
 
   @action
   updateEntryType(entry, event) {
-    const valueType = event.target.value;
-    this.patchEntry(entry, {
-      valueType,
-      typeOptions: typeOptions(valueType),
-    });
+    entry.valueType = event.target.value;
+    entry.typeOptions = typeOptions(entry.valueType);
   }
 
   @action
   updateEntryValue(entry, event) {
-    this.patchEntry(entry, { valueText: event.target.value });
+    entry.valueText = event.target.value;
   }
 
   @action
