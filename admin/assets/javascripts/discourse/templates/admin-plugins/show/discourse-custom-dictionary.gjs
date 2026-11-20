@@ -1,6 +1,7 @@
 import { fn } from "@ember/helper";
 import { on } from "@ember/modifier";
 import DPageSubheader from "discourse/ui-kit/d-page-subheader";
+import dFormatDate from "discourse/ui-kit/helpers/d-format-date";
 import { i18n } from "discourse-i18n";
 
 export default <template>
@@ -108,6 +109,15 @@ export default <template>
               {{on "input" @controller.updateDescription}}
             ></textarea>
           </div>
+
+          {{#if @controller.selected.createdAt}}
+            <div class="custom-dictionary__meta">
+              <span class="custom-dictionary__meta-label">
+                {{i18n "custom_dictionary.created_at"}}
+              </span>
+              <span>{{dFormatDate @controller.selected.createdAt}}</span>
+            </div>
+          {{/if}}
 
           <div class="control-group custom-dictionary__checkbox">
             <label>

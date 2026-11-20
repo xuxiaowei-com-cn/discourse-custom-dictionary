@@ -23,6 +23,7 @@ module ::DiscourseCustomDictionary
                    result = {
                      name: dictionary.name,
                      entry_count: dictionary.entries.size,
+                     created_at: dictionary.created_at.iso8601,
                      updated_at: dictionary.updated_at.iso8601,
                    }
                    result[:description] = dictionary.description if dictionary.include_description
@@ -37,6 +38,7 @@ module ::DiscourseCustomDictionary
 
       result = {
         name: dictionary.name,
+        created_at: dictionary.created_at.iso8601,
         entries:
           dictionary
             .entries

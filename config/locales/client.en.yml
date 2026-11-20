@@ -20,6 +20,7 @@ en:
       public_hint: "When off, only admins can see this dictionary; if the site setting \"Expose all dictionaries\" is on, it is still returned."
       include_description: "Return description"
       include_description_hint: "When off, the public API omits the description field; the admin page still shows it."
+      created_at: "Created at"
       entries: "Entries"
       add_entry: "Add entry"
       key: "Key"

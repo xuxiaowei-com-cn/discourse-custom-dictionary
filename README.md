@@ -69,6 +69,7 @@ GET /custom-dictionaries.json
       "name": "homepage",
       "description": "首页展示配置",
       "entry_count": 3,
+      "created_at": "2026-11-20T00:00:00Z",
       "updated_at": "2026-11-21T00:00:00Z"
     }
   ]
@@ -92,6 +93,7 @@ GET /custom-dictionaries/homepage.json
     { "key": "tags", "value_type": "array", "value": ["a", "b"] },
     { "key": "layout", "value_type": "json", "value": { "columns": 2 } }
   ],
+  "created_at": "2026-11-20T00:00:00Z",
   "updated_at": "2026-11-21T00:00:00Z"
 }
 ```
@@ -102,6 +104,7 @@ GET /custom-dictionaries/homepage.json
 - 字典不存在、插件未启用或标识为空时返回 404。
 - `custom_dictionary_public_read` 关闭且当前未登录时返回 403。
 - 条目按 `key` 排序；值保持 `jsonb` 里的真实类型。
+- `created_at` / `updated_at` 都是 UTC ISO 8601 时间。
 
 ## 管理 API（仅管理员）
 

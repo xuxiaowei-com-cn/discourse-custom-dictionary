@@ -104,6 +104,19 @@
     resize: vertical;
   }
 
+  &__meta {
+    display: flex;
+    gap: 0.5rem;
+    align-items: baseline;
+    margin-bottom: 1rem;
+    color: var(--primary-medium);
+  }
+
+  &__meta-label {
+    font-weight: 700;
+    color: var(--primary);
+  }
+
   &__checkbox {
     label {
       display: flex;
