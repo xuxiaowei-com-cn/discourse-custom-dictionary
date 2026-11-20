@@ -1,0 +1,10 @@
+plugins:
+  custom_dictionary_enabled:
+    default: false
+    client: false
+
+  # 公开字典默认允许未登录读取，方便其他客户端 / 插件直接取配置；
+  # 关掉后需要登录账号才能读，但公开 / 非公开仍由每个字典自己的开关决定。
+  custom_dictionary_public_read:
+    default: true
+    client: false

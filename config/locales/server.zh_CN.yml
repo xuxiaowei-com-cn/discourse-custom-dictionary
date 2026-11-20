@@ -1,0 +1,26 @@
+zh_CN:
+  plugins:
+    discourse_custom_dictionary:
+      name: "自定义字典"
+  site_settings:
+    custom_dictionary_enabled: "启用自定义字典"
+    custom_dictionary_public_read: "允许未登录用户读取公开字典（关闭后需要登录）"
+  activerecord:
+    attributes:
+      discourse_custom_dictionary/entry:
+        key: "键"
+        value: "值"
+        value_type: "类型"
+      discourse_custom_dictionary/dictionary:
+        name: "标识"
+        description: "说明"
+  custom_dictionary:
+    errors:
+      invalid_payload: "请求格式不正确：缺少 dictionary 参数"
+      type_invalid: "不支持的值类型"
+      number_invalid: "不是合法数字"
+      boolean_invalid: "布尔值只能是 true 或 false"
+      array_invalid: "数组必须是字符串 / 数字 / 布尔值组成的 JSON 数组，或逗号 / 换行分隔的列表"
+      array_too_long: "数组元素过多（最多 1000 个）"
+      json_invalid: "不是合法 JSON"
+      json_too_large: "JSON 过大（最多 64 KB）"

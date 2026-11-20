@@ -1,0 +1,129 @@
+.custom-dictionary {
+  &__layout {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+
+  &__sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 0 0 16rem;
+    max-height: 60vh;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+  }
+
+  &__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--primary-low);
+    border-radius: 8px;
+    background: var(--secondary);
+    color: var(--primary);
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--primary-medium);
+    }
+
+    &.is-selected {
+      border-color: var(--tertiary);
+      box-shadow: inset 3px 0 0 var(--tertiary);
+      background: var(--tertiary-low);
+    }
+  }
+
+  &__item-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__item-count {
+    flex: 0 0 auto;
+    color: var(--primary-medium);
+    font-size: var(--font-down-1);
+  }
+
+  &__editor {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  &__input,
+  &__select,
+  &__textarea {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  &__textarea {
+    font-family: var(--d-font-family--monospace);
+    font-size: var(--font-down-1);
+    resize: vertical;
+  }
+
+  &__checkbox {
+    label {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      font-weight: normal;
+    }
+  }
+
+  &__entries-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.5rem 0 0.5rem;
+
+    h3 {
+      margin: 0;
+    }
+  }
+
+  &__table {
+    width: 100%;
+    margin-top: 0.5rem;
+
+    th,
+    td {
+      vertical-align: top;
+    }
+
+    td:nth-child(1) {
+      width: 28%;
+    }
+
+    td:nth-child(2) {
+      width: 9rem;
+    }
+
+    td:last-child {
+      width: 6rem;
+      white-space: nowrap;
+    }
+  }
+
+  &__empty {
+    color: var(--primary-medium);
+    margin-top: 0.5rem;
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--primary-low);
+  }
+}
