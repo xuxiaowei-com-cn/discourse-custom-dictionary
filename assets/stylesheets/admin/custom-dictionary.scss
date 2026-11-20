@@ -1,4 +1,38 @@
 .custom-dictionary {
+  &__api {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    border: 1px solid var(--primary-low);
+    border-radius: 8px;
+    background: var(--primary-very-low);
+
+    h3 {
+      margin: 0 0 0.25rem;
+    }
+  }
+
+  &__api-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 0.75rem;
+  }
+
+  &__api-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    code {
+      font-size: var(--font-down-1);
+    }
+  }
+
+  &__api-pending {
+    color: var(--primary-medium);
+    font-size: var(--font-down-1);
+  }
+
   &__layout {
     display: flex;
     gap: 1.5rem;

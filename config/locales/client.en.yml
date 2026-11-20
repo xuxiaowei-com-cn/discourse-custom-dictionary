@@ -5,6 +5,11 @@ en:
       nav_title: "Custom dictionaries"
       nav_description: "Manage typed key/value dictionaries for plugins and clients."
       description: "Each dictionary is a set of keys. Values can be strings, numbers, booleans, arrays or JSON."
+      api_title: "Public API"
+      api_description: 'Other plugins or clients can read the endpoints below. Only dictionaries with "Public read" enabled are returned.'
+      api_all: "All public dictionaries"
+      api_current: "Current dictionary"
+      api_pending: "Save the dictionary to generate its endpoint"
       new: "New dictionary"
       save: "Save"
       untitled: "Untitled dictionary"

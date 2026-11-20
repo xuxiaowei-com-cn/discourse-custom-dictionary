@@ -47,6 +47,13 @@ export default class AdminPluginsShowDiscourseCustomDictionaryController extends
     return this.dictionaries.find((dictionary) => dictionary.selected);
   }
 
+  // The name is edited in place (to keep input focus), so this URL refreshes
+  // after a save / dictionary switch rather than on every keystroke.
+  get selectedApiUrl() {
+    const name = this.selected?.name?.trim();
+    return name ? `/custom-dictionaries/${encodeURIComponent(name)}.json` : null;
+  }
+
   setup(dictionaries) {
     this.dictionaries = dictionaries.map(toDraft);
 

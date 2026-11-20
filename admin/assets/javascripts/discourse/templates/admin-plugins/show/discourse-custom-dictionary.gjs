@@ -23,6 +23,39 @@ export default <template>
       </:actions>
     </DPageSubheader>
 
+    <div class="custom-dictionary__api">
+      <h3>{{i18n "custom_dictionary.api_title"}}</h3>
+      <p class="control-instructions">
+        {{i18n "custom_dictionary.api_description"}}
+      </p>
+      <div class="custom-dictionary__api-links">
+        <a
+          class="custom-dictionary__api-link"
+          href="/custom-dictionaries.json"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <code>/custom-dictionaries.json</code>
+          <span>{{i18n "custom_dictionary.api_all"}}</span>
+        </a>
+        {{#if @controller.selectedApiUrl}}
+          <a
+            class="custom-dictionary__api-link"
+            href={{@controller.selectedApiUrl}}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <code>{{@controller.selectedApiUrl}}</code>
+            <span>{{i18n "custom_dictionary.api_current"}}</span>
+          </a>
+        {{else}}
+          <span class="custom-dictionary__api-pending">
+            {{i18n "custom_dictionary.api_pending"}}
+          </span>
+        {{/if}}
+      </div>
+    </div>
+
     <div class="custom-dictionary__layout">
       <aside class="custom-dictionary__sidebar">
         {{#each @controller.dictionaries as |dictionary|}}
