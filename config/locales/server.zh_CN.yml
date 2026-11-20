@@ -5,6 +5,7 @@ zh_CN:
   site_settings:
     custom_dictionary_enabled: "启用自定义字典"
     custom_dictionary_public_read: "允许未登录用户读取公开字典（关闭后需要登录）"
+    custom_dictionary_public_all: "公开全部字典（包括未勾选「公开读取」的字典）"
   activerecord:
     attributes:
       discourse_custom_dictionary/entry:

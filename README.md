@@ -40,7 +40,7 @@ git clone https://cnb.cool/xuxiaowei.com.cn/discourse-custom-dictionary.git
 1. 点「新建字典」，填写：
    - **标识**：用于 API 路径，只能包含小写字母、数字、`_`、`-`，例如 `homepage`、`moderation_words`。
    - **说明**：可选，管理后台始终可见；是否通过公共 API 返回由「返回说明」控制。
-   - **公开读取**：打开后公共 API 才能读到；关闭后只有管理员在后台能看到。
+   - **公开读取**：打开后公共 API 才能读到；关闭后只有管理员在后台能看到。站点设置「公开全部字典」开启时会覆盖此开关。
    - **返回说明**：打开时公共 API 返回 `description`；关闭时省略该字段，后台仍显示。
 2. 点「添加条目」，填写键、选择类型、填写值。
 3. 点「保存」。保存时会整体替换这个字典的条目；空键的行会被忽略。
@@ -51,7 +51,8 @@ git clone https://cnb.cool/xuxiaowei.com.cn/discourse-custom-dictionary.git
 | 设置 | 默认值 | 说明 |
 | --- | --- | --- |
 | `custom_dictionary_enabled` | 关闭 | 插件总开关。关闭后 API 与后台页面不可用 |
-| `custom_dictionary_public_read` | 开启 | 是否允许未登录用户读取**公开字典**；关闭后需要登录，公开 / 非公开仍由每个字典自己的开关决定 |
+| `custom_dictionary_public_read` | 开启 | 是否允许未登录用户读取字典；关闭后需要登录 |
+| `custom_dictionary_public_all` | **关闭** | 公开**全部**字典，包括未勾选「公开读取」的字典；开启后公共 API 会返回所有字典，请确认没有敏感内容 |
 
 ## 只读 API
 
@@ -95,7 +96,8 @@ GET /custom-dictionaries/homepage.json
 }
 ```
 
-- 只返回 `公开读取` 打开的字典；非公开字典对公共 API 是 404。
+- 默认只返回 `公开读取` 打开的字典；非公开字典对公共 API 是 404。
+- 站点设置 `custom_dictionary_public_all` 开启时，公共 API 返回**全部**字典（包括非公开字典）；默认关闭。
 - 关闭某个字典的「返回说明」后，公共 API 的 `description` 字段会被省略（不是空字符串）。
 - 字典不存在、插件未启用或标识为空时返回 404。
 - `custom_dictionary_public_read` 关闭且当前未登录时返回 403。
