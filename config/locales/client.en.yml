@@ -18,6 +18,8 @@ en:
       description_label: "Description"
       public: "Public read"
       public_hint: "When off, only admins can see this dictionary in the admin page; the public API does not return it."
+      include_description: "Return description"
+      include_description_hint: "When off, the public API omits the description field; the admin page still shows it."
       entries: "Entries"
       add_entry: "Add entry"
       key: "Key"

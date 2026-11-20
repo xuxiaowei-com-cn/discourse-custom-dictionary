@@ -44,6 +44,7 @@ module ::DiscourseCustomDictionary
         :name,
         :description,
         :public,
+        :include_description,
         entries: %i[key value_type value],
       )
     end
@@ -56,6 +57,10 @@ module ::DiscourseCustomDictionary
         dictionary.name = attributes[:name]
         dictionary.description = attributes[:description].to_s
         dictionary.is_public = ActiveModel::Type::Boolean.new.cast(attributes[:public])
+        unless attributes[:include_description].nil?
+          dictionary.include_description =
+            ActiveModel::Type::Boolean.new.cast(attributes[:include_description])
+        end
         dictionary.save!
 
         dictionary.entries.destroy_all
@@ -103,6 +108,7 @@ module ::DiscourseCustomDictionary
         name: dictionary.name,
         description: dictionary.description,
         public: dictionary.is_public,
+        include_description: dictionary.include_description,
         entries_count: dictionary.entries.size,
         entries:
           dictionary

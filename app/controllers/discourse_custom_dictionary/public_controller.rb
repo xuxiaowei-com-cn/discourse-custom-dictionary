@@ -20,12 +20,13 @@ module ::DiscourseCustomDictionary
       render json: {
                dictionaries:
                  dictionaries.map do |dictionary|
-                   {
+                   result = {
                      name: dictionary.name,
-                     description: dictionary.description,
                      entry_count: dictionary.entries.size,
                      updated_at: dictionary.updated_at.iso8601,
                    }
+                   result[:description] = dictionary.description if dictionary.include_description
+                   result
                  end,
              }
     end
@@ -34,18 +35,17 @@ module ::DiscourseCustomDictionary
       dictionary = Dictionary.publicly_visible.find_by(name: params[:name].to_s.downcase)
       raise Discourse::NotFound if dictionary.nil?
 
-      render json: {
-               name: dictionary.name,
-               description: dictionary.description,
-               entries:
-                 dictionary
-                   .entries
-                   .order(:key)
-                   .map do |entry|
-                     { key: entry.key, value_type: entry.value_type, value: entry.value }
-                   end,
-               updated_at: dictionary.updated_at.iso8601,
-             }
+      result = {
+        name: dictionary.name,
+        entries:
+          dictionary
+            .entries
+            .order(:key)
+            .map { |entry| { key: entry.key, value_type: entry.value_type, value: entry.value } },
+        updated_at: dictionary.updated_at.iso8601,
+      }
+      result[:description] = dictionary.description if dictionary.include_description
+      render json: result
     end
 
     private

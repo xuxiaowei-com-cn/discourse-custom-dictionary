@@ -23,6 +23,7 @@ function toDraft(dictionary) {
     name: dictionary.name,
     description: dictionary.description || "",
     isPublic: dictionary.public,
+    includeDescription: dictionary.include_description !== false,
     selected: false,
     cssClass: "",
     entries: (dictionary.entries || []).map((entry) => ({
@@ -84,6 +85,7 @@ export default class AdminPluginsShowDiscourseCustomDictionaryController extends
       name: "",
       description: "",
       isPublic: true,
+      includeDescription: true,
       selected: false,
       cssClass: "",
       entries: [],
@@ -137,6 +139,14 @@ export default class AdminPluginsShowDiscourseCustomDictionaryController extends
     const selected = this.selected;
     if (selected) {
       selected.isPublic = event.target.checked;
+    }
+  }
+
+  @action
+  updateIncludeDescription(event) {
+    const selected = this.selected;
+    if (selected) {
+      selected.includeDescription = event.target.checked;
     }
   }
 
@@ -202,6 +212,7 @@ export default class AdminPluginsShowDiscourseCustomDictionaryController extends
       name: selected.name,
       description: selected.description,
       public: selected.isPublic,
+      include_description: selected.includeDescription,
       entries: selected.entries
         .filter((entry) => entry.key.trim().length > 0)
         .map((entry) => ({

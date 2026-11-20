@@ -123,6 +123,20 @@ export default <template>
             </div>
           </div>
 
+          <div class="control-group custom-dictionary__checkbox">
+            <label>
+              <input
+                type="checkbox"
+                checked={{@controller.selected.includeDescription}}
+                {{on "change" @controller.updateIncludeDescription}}
+              />
+              {{i18n "custom_dictionary.include_description"}}
+            </label>
+            <div class="control-instructions">
+              {{i18n "custom_dictionary.include_description_hint"}}
+            </div>
+          </div>
+
           <div class="custom-dictionary__entries-header">
             <h3>{{i18n "custom_dictionary.entries"}}</h3>
             <button

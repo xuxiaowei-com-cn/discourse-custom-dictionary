@@ -18,6 +18,8 @@ zh_CN:
       description_label: "说明"
       public: "公开读取"
       public_hint: "关闭后只有管理员能在后台看到这个字典，公开 API 不返回它。"
+      include_description: "返回说明"
+      include_description_hint: "关闭后公开 API 不返回 description 字段；管理后台仍会显示。"
       entries: "条目"
       add_entry: "添加条目"
       key: "键"
