@@ -6,7 +6,7 @@ en:
       nav_description: "Manage typed key/value dictionaries for plugins and clients."
       description: "Each dictionary is a set of keys. Values can be strings, numbers, booleans, arrays or JSON."
       api_title: "Public API"
-      api_description: 'Other plugins or clients can read the endpoints below. By default only dictionaries with "Public read" enabled are returned; with "Expose all dictionaries" on, every dictionary is returned.'
+      api_description: 'Other plugins or clients can read the endpoints below. The "Public dictionary list" setting controls whether the list endpoint returns data; the detail endpoint only returns dictionaries with "Public read" enabled.'
       api_all: "All public dictionaries"
       api_current: "Current dictionary"
       api_pending: "Save the dictionary to generate its endpoint"
@@ -17,7 +17,7 @@ en:
       name_hint: "Used in the API path. Lowercase letters, digits, underscores and hyphens only; must start with a letter or digit."
       description_label: "Description"
       public: "Public read"
-      public_hint: "When off, only admins can see this dictionary; if the site setting \"Expose all dictionaries\" is on, it is still returned."
+      public_hint: "When off, only admins can see this dictionary; the public detail API does not return it."
       include_description: "Return description"
       include_description_hint: "When off, the public API omits the description field; the admin page still shows it."
       created_at: "Created at"

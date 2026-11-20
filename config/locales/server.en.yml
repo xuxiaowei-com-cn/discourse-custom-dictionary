@@ -5,7 +5,7 @@ en:
   site_settings:
     custom_dictionary_enabled: "Enable custom dictionaries"
     custom_dictionary_public_read: "Allow anonymous reads of public dictionaries (requires login when disabled)"
-    custom_dictionary_public_all: "Expose all dictionaries, including those without their own public flag"
+    custom_dictionary_public_all: "Public dictionary list (controls whether /custom-dictionaries.json returns data)"
   activerecord:
     attributes:
       discourse_custom_dictionary/entry:

@@ -16,7 +16,12 @@ module ::DiscourseCustomDictionary
     before_action :ensure_readable
 
     def index
-      dictionaries = visible_dictionaries.includes(:entries).order(:name)
+      dictionaries =
+        if SiteSetting.custom_dictionary_public_all
+          Dictionary.publicly_visible.includes(:entries).order(:name)
+        else
+          Dictionary.none
+        end
       render json: {
                dictionaries:
                  dictionaries.map do |dictionary|
@@ -33,7 +38,7 @@ module ::DiscourseCustomDictionary
     end
 
     def show
-      dictionary = visible_dictionaries.find_by(name: params[:name].to_s.downcase)
+      dictionary = Dictionary.publicly_visible.find_by(name: params[:name].to_s.downcase)
       raise Discourse::NotFound if dictionary.nil?
 
       result = {
@@ -51,17 +56,6 @@ module ::DiscourseCustomDictionary
     end
 
     private
-
-    # Normally only dictionaries with their own "public" flag are readable.
-    # The site-wide switch is an explicit admin opt-in that exposes every
-    # dictionary, including ones whose per-dictionary flag is off.
-    def visible_dictionaries
-      if SiteSetting.custom_dictionary_public_all
-        Dictionary.all
-      else
-        Dictionary.publicly_visible
-      end
-    end
 
     # A dictionary marked "public" is still hidden from anonymous visitors when
     # the site has turned off public reads. The flag is about discoverability,
