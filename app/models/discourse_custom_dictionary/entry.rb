@@ -56,7 +56,7 @@ end
 #
 # Indexes
 #
-#  index_cd_entries_on_dictionary_and_position                    (dictionary_id,position)
-#  index_custom_dictionary_entries_on_dictionary_id               (dictionary_id)
-#  index_custom_dictionary_entries_on_dictionary_id_and_key       (dictionary_id,key) UNIQUE
+#  index_cd_entries_on_dictionary_and_position               (dictionary_id,position)
+#  index_custom_dictionary_entries_on_dictionary_id          (dictionary_id)
+#  index_custom_dictionary_entries_on_dictionary_id_and_key  (dictionary_id,key) UNIQUE
 #

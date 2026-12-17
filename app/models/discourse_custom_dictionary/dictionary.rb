@@ -38,13 +38,13 @@ end
 #
 # Table name: custom_dictionaries
 #
-#  id          :bigint           not null, primary key
+#  id                  :bigint           not null, primary key
 #  description         :text             default(""), not null
 #  include_description :boolean          default(TRUE), not null
 #  is_public           :boolean          default(TRUE), not null
-#  name        :string           not null
-#  created_at  :datetime         not null
-#  updated_at  :datetime         not null
+#  name                :string           not null
+#  created_at          :datetime         not null
+#  updated_at          :datetime         not null
 #
 # Indexes
 #
