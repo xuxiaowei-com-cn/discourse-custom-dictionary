@@ -24,7 +24,7 @@ module ::DiscourseCustomDictionary
 
     def normalize(type, raw)
       type = type.to_s
-      raise Error.new(:type_invalid, "Unsupported value type: #{type}") unless TYPES.include?(type)
+      raise Error.new(:type_invalid, "Unsupported value type: #{type}") if TYPES.exclude?(type)
 
       case type
       when "string"
